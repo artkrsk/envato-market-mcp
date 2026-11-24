@@ -176,7 +176,8 @@ export async function searchComments(itemId: number, term?: string, page?: numbe
   )
   return {
     total_hits: data.total_hits,
-    links: data.links,
+    // Envato's links.last_page_url undercounts (page 5 for 133 threads, pages 6-7 still held matches)
+    next_page: data.matches.length ? (page ?? 1) + 1 : null,
     matches: data.matches.map(compactComment),
   }
 }

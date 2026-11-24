@@ -64,7 +64,7 @@ server.registerTool(
 server.registerTool(
   'search_comments',
   {
-    description: 'Search ThemeForest comments on an item. Returns conversation threads.',
+    description: 'Search ThemeForest comments on an item. Returns conversation threads; to read them all, request `next_page` until it is null.',
     inputSchema: {
       item_id: z.number().describe('Envato item ID'),
       term: z.string().optional().describe('Search phrase to filter comments'),
